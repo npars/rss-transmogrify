@@ -281,7 +281,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-28">
+      <main className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-44">
         
         {/* Left Column: Rules & Configuration Form (Modular Control Panels) */}
         <section className="lg:col-span-5 flex flex-col gap-6">
@@ -707,50 +707,23 @@ export default function App() {
 
       {/* Persistent Elegant Dark Action Bar / Floating Copy widgets */}
       <footer className="fixed bottom-0 left-0 right-0 border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-6 py-4 shadow-2xl z-40">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-0.5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-0.5 shrink-0 max-w-sm">
             <span className="text-[9px] font-mono font-bold tracking-widest text-amber-500 flex items-center gap-2 uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              YOUR TRANSMOGRIFIED ENDPOINTS ARE READY
+              YOUR TRANSMOGRIFIED ENDPOINT IS READY
             </span>
             <p className="text-[11px] text-slate-500">
-              Copy either encoded link directly into the Yoto podcast player configuration deck.
+              Copy this link directly into the Yoto podcast player configuration deck.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 flex-1 max-w-4xl">
-            {/* Standard parameter URL option */}
-            <div className="flex-1 bg-slate-950 border border-slate-800 rounded p-3 flex items-center justify-between gap-4">
-              <div className="space-y-0.5 truncate pl-1">
-                <span className="text-[9px] font-mono text-slate-500 uppercase block tracking-wider font-bold">Standard Query URI</span>
-                <p className="text-xs font-mono text-amber-500/90 truncate w-full max-w-[280px] sm:max-w-[400px]" title={feedProxyQueryUrl}>
-                  {feedProxyQueryUrl}
-                </p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(feedProxyQueryUrl, 'query')}
-                  className="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] tracking-wider uppercase transition-all duration-150 cursor-pointer shadow-md"
-                >
-                  {copiedUrlType === 'query' ? 'Copied' : 'Copy'}
-                </button>
-                <a
-                  href={feedProxyQueryUrl}
-                  target="_blank"
-                  referrerPolicy="no-referrer"
-                  className="p-2 rounded bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-500 hover:text-white transition-all flex items-center justify-center align-middle"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
+          <div className="flex-1 w-full min-w-0 md:max-w-2xl">
             {/* Recommended file path URL option with yoto extension compatibility */}
-            <div className="flex-1 bg-slate-950 border border-slate-800 rounded p-3 flex items-center justify-between gap-4">
-              <div className="space-y-0.5 truncate pl-1">
+            <div className="bg-slate-950 border border-slate-800 rounded p-3 flex items-center justify-between gap-4 min-w-0">
+              <div className="space-y-0.5 truncate pl-1 flex-1 min-w-0">
                 <span className="text-[9px] font-mono text-slate-500 uppercase block tracking-wider font-bold">Extension Resource Path (Best Compatibility)</span>
-                <p className="text-xs font-mono text-amber-500/90 truncate w-full max-w-[280px] sm:max-w-[400px]" title={feedProxyPathUrl}>
+                <p className="text-xs font-mono text-amber-500/90 truncate block w-full" title={feedProxyPathUrl}>
                   {feedProxyPathUrl}
                 </p>
               </div>

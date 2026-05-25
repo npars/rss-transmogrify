@@ -272,7 +272,8 @@ async function startServer() {
         attributeNamePrefix: '@_',
         cdataPropName: '__cdata',
         format: true,
-        suppressEmptyNode: true
+        suppressEmptyNode: true,
+        suppressBooleanAttributes: false
       });
 
       const modifiedXml = builder.build(parsedData);
