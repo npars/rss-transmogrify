@@ -1,0 +1,6 @@
+{
+  "name": "RSS Transmogrify",
+  "description": "An RSS feed transformer optimized for the children's Yoto player, allowing sorting, filtering by title, duration, offset, and limiting list size.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
