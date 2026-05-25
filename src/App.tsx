@@ -231,7 +231,7 @@ export default function App() {
     <div className="min-h-screen bg-[#0b0e14] dot-grid text-slate-300 selection:bg-amber-500 selection:text-black">
       {/* Elegant Dark Header Section */}
       <header className="border-b border-slate-800 bg-slate-950/40 backdrop-blur-md px-6 py-6 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="max-w-7xl mx-auto">
           <div className="space-y-1">
             <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tighter text-white uppercase flex items-center gap-3">
               RSS TRANSMOGRIFY
@@ -241,47 +241,10 @@ export default function App() {
               Feed Mutation Utility for Yoto &amp; Audio Players
             </p>
           </div>
-          
-          <div className="flex flex-wrap items-center gap-4">
-            {/* System Status Tracker */}
-            <div className="text-left md:text-right border-r border-slate-800 pr-5">
-              <div className="text-[9px] text-slate-500 uppercase tracking-widest mb-1">System Status</div>
-              <div className="flex items-center gap-2 justify-start md:justify-end font-mono text-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span className="text-emerald-500 font-semibold">Worker Active</span>
-              </div>
-            </div>
-
-            <div className="flex gap-2">
-              <button
-                onClick={() => {
-                  setFeedUrl(MOLLY_OF_DENALI_FEED);
-                  fetchAndPreviewFeed(MOLLY_OF_DENALI_FEED);
-                }}
-                className="px-4 py-2 rounded border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-xs font-bold text-amber-500 flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <Rss className="w-3.5 h-3.5" />
-                Load Kids Molly Feed
-              </button>
-              <button
-                onClick={() => {
-                  const manualUrl = prompt("Enter custom RSS Feed URL to load:");
-                  if (manualUrl && manualUrl.trim()) {
-                    setFeedUrl(manualUrl.trim());
-                    fetchAndPreviewFeed(manualUrl.trim());
-                  }
-                }}
-                className="px-4 py-2 rounded border border-slate-700 bg-slate-900/85 hover:bg-slate-800 hover:border-slate-600 font-bold text-xs text-slate-300 flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <RefreshCw className="w-3.5 h-3.5" />
-                Custom Feed
-              </button>
-            </div>
-          </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-44">
+      <main className="max-w-7xl mx-auto p-4 md:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
         
         {/* Left Column: Rules & Configuration Form (Modular Control Panels) */}
         <section className="lg:col-span-5 flex flex-col gap-6">
@@ -705,10 +668,10 @@ export default function App() {
 
       </main>
 
-      {/* Persistent Elegant Dark Action Bar / Floating Copy widgets */}
-      <footer className="fixed bottom-0 left-0 right-0 border-t border-slate-800 bg-slate-950/95 backdrop-blur-md px-6 py-4 shadow-2xl z-40">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-0.5 shrink-0 max-w-sm">
+      {/* Elegant Dark Action Bar / Copy widgets placed in natural document flow to avoid overlay blocking */}
+      <footer className="w-full border-t border-slate-800 bg-slate-950/70 backdrop-blur-md px-6 py-6 mt-auto">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1 shrink-0 max-w-sm">
             <span className="text-[9px] font-mono font-bold tracking-widest text-amber-500 flex items-center gap-2 uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               YOUR TRANSMOGRIFIED ENDPOINT IS READY
@@ -720,18 +683,18 @@ export default function App() {
 
           <div className="flex-1 w-full min-w-0 md:max-w-2xl">
             {/* Recommended file path URL option with yoto extension compatibility */}
-            <div className="bg-slate-950 border border-slate-800 rounded p-3 flex items-center justify-between gap-4 min-w-0">
-              <div className="space-y-0.5 truncate pl-1 flex-1 min-w-0">
+            <div className="bg-slate-950 border border-slate-800 rounded p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+              <div className="space-y-1 pl-1 flex-1 min-w-0">
                 <span className="text-[9px] font-mono text-slate-500 uppercase block tracking-wider font-bold">Extension Resource Path (Best Compatibility)</span>
-                <p className="text-xs font-mono text-amber-500/90 truncate block w-full" title={feedProxyPathUrl}>
+                <p className="text-xs font-mono text-amber-500/90 break-all select-all block w-full" title={feedProxyPathUrl}>
                   {feedProxyPathUrl}
                 </p>
               </div>
-              <div className="flex gap-2 shrink-0">
+              <div className="flex gap-2 shrink-0 w-full sm:w-auto justify-end">
                 <button
                   type="button"
                   onClick={() => handleCopy(feedProxyPathUrl, 'path')}
-                  className="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] tracking-wider uppercase transition-all duration-150 cursor-pointer shadow-md"
+                  className="flex-1 sm:flex-initial px-4 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] tracking-wider uppercase transition-all duration-150 cursor-pointer shadow-md text-center"
                 >
                   {copiedUrlType === 'path' ? 'Copied' : 'Copy'}
                 </button>
@@ -739,7 +702,7 @@ export default function App() {
                   href={feedProxyPathUrl}
                   target="_blank"
                   referrerPolicy="no-referrer"
-                  className="p-2 rounded bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-500 hover:text-white transition-all flex items-center justify-center align-middle"
+                  className="p-2 rounded bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-500 hover:text-white transition-all flex items-center justify-center align-middle shrink-0"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
