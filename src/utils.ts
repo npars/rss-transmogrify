@@ -43,11 +43,27 @@ export function formatSecondsToString(seconds: number): string {
 }
 
 /**
+ * Helper to decode HTML/XML entities such as &#43; (+)
+ */
+export function decodeXmlEntities(str: string): string {
+  if (!str) return '';
+  return str
+    .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(parseInt(num, 10)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+/**
  * Parses pubDate (RFC 2822 standard string) to a numeric Unix epoch timestamp for accurate sorting.
  */
 export function parsePubDateToTimestamp(pubDateStr: string | undefined | null): number {
   if (!pubDateStr) return 0;
-  const ms = Date.parse(pubDateStr);
+  const decoded = decodeXmlEntities(pubDateStr);
+  const ms = Date.parse(decoded);
   return isNaN(ms) ? 0 : ms;
 }
 
@@ -57,15 +73,20 @@ export function parsePubDateToTimestamp(pubDateStr: string | undefined | null): 
 export function formatPubDate(pubDateStr: string | undefined | null): string {
   if (!pubDateStr) return 'Unknown Date';
   try {
-    const d = new Date(pubDateStr);
-    if (isNaN(d.getTime())) return String(pubDateStr);
+    const decoded = decodeXmlEntities(pubDateStr);
+    const d = new Date(decoded);
+    if (isNaN(d.getTime())) return decoded;
     return d.toLocaleDateString(undefined, {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
     });
   } catch (e) {
-    return String(pubDateStr);
+    try {
+      return decodeXmlEntities(pubDateStr);
+    } catch {
+      return String(pubDateStr);
+    }
   }
 }
 

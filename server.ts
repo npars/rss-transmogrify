@@ -51,6 +51,7 @@ async function startServer() {
         ignoreAttributes: false,
         attributeNamePrefix: '@_',
         cdataPropName: '__cdata',
+        processEntities: true,
         isArray: (name) => name === 'item' || name === 'category'
       });
 
@@ -177,6 +178,7 @@ async function startServer() {
         ignoreAttributes: false,
         attributeNamePrefix: '@_',
         cdataPropName: '__cdata',
+        processEntities: true,
         // Force tags to always pack into lists
         isArray: (name) => name === 'item' || name === 'category'
       });
